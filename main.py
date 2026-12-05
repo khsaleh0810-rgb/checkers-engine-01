@@ -42,7 +42,7 @@ def W(q,s,k,a,b,o,e,n,t):
   if not k and C>>l&1:t.append((s|l<<5,v))
   else:W(l,s,k,a,b,o&~(1<<m),e&~(1<<m),v,t)
  if not z and n:t.append((s|q<<5,n))
-def L(k):return (0,3) if k else (0,1) if S[3]==0 else (2,3)
+def L(k):return(0,3)if k else(0,1)if S[3]==0 else(2,3)
 def G(x):
  global C
  u=S[S[3]];e=S[1-S[3]];o=S[0]|S[1];t=[];C=(0xF0000000,15)[S[3]]
@@ -82,7 +82,7 @@ def E():
    m+=(v,-v)[x];p+=(w,-w)[x]
  s=m+p+int(m*(24-(S[0]|S[1]).bit_count())/96)
  return s if S[3]==0 else -s
-def Y(s,p):return s-p if s>99872 else s+p if s<-99872 else s
+def Y(s,p):return s+[p,0,-p][(s>99872)-(s<-99872)+1]
 def N(d,a,e,p):
  global ND,AB
  ND+=1
@@ -126,11 +126,13 @@ def N(d,a,e,p):
     HI[S[3]*1024+(w&1023)]+=d*d+1
    break
  s=Y(be,-p)
- TT[y]=(s,z,3 if be<=a0 else 2 if be>=e else 1,bm,bc)
+ TT[y]=(s,z,1+(be>=e)+(be<=a0)*2,bm,bc)
  return be
 def R(o,n):
  global ND,AB,LM
- ND=0;AB=0;o=sorted(o)
+ ND=0;AB=0
+ if len(TT)>400000:TT.clear()
+ o=sorted(o)
  if len(o)==1:return o[0]
  for d in range(1,65):
   LM=0 if d==1 else n;AB=0;a=-100001;s=[]
