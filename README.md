@@ -4,11 +4,13 @@ The strongest checkers engine that fits in 4,096 bytes. An entry for the
 [make.fun bounty](https://make.fun/bounty/tiny-checkers-01-run-20261201)
 "tiny-checkers-01-run-20261201" ($250, 10 paid places).
 
-[![make.fun](https://make.fun/badge/bounty/tiny-checkers-01-run-20261201)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
+[![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/khsaleh0810-rgb/checkers-engine-01/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/khsaleh0810-rgb/checkers-engine-01/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 
 ## What it is
 
-`main.py` is the whole engine: 4,081 bytes, Python 3.13 standard library
+`main.py` is the whole engine: 4,085 bytes, Python 3.13 standard library
 only, no other files read or imported. It plays American checkers
 (OpenSpiel dialect: compulsory captures, multi-jumps, crowning ends the
 move, 40 no-capture plies draw, 400-ply cap) through the make.fun env:
@@ -34,8 +36,8 @@ move, 40 no-capture plies draw, 400-ply cap) through the make.fun env:
 ## Local results
 
 Practice trials against the local house env (24 games each):
-trial-0 **4W 16D 4L, Elo 1277**, trial-1 **4W 17D 3L, Elo 1280**,
-both vs depth-6/8 and nodes-32k house levels. Average move ~0.28 s,
+trial-0 **4W 13D 7L, Elo 1234**, trial-1 **4W 17D 3L, Elo 1293**,
+both vs depth-6/8 and nodes-32k/125k house levels. Average move ~0.28 s,
 inside the 360 s trial clock, no game lost on time. The golfed file is
 verified move-identical to the ungolfed engine on 2,732 positions
 (move gen, evaluation and state tracking all match), and replays
